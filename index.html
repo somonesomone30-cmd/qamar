@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Qamar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#08200f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Qamar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Premier lancement -->
+<section id="welcome" hidden>
+  <img src="icon-192.png" alt="" width="88" height="88">
+  <h1>Qamar</h1>
+  <div id="w1">
+    <p class="mut">Choisissez votre langue<br>Choose your language<br><span lang="ar" dir="rtl">اختر لغتك</span></p>
+    <button class="btn alt" data-pick="fr">Français</button>
+    <button class="btn alt" data-pick="en">English</button>
+    <button class="btn alt" data-pick="ar" lang="ar">العربية</button>
+  </div>
+  <div id="w2" hidden>
+    <h2 data-i="whereTitle"></h2>
+    <p class="mut" data-i="whereText"></p>
+    <button class="btn" id="wGps" data-i="useGps"></button>
+    <button class="btn alt" id="wCity" data-i="pickCity"></button>
+    <button class="link" id="wBack" data-i="back"></button>
+  </div>
+</section>
+
+<main id="app">
+  <header>
+    <button id="where" class="chip"><span aria-hidden="true">📍</span><span id="whereTxt"></span></button>
+    <span id="date" class="mut"></span>
+  </header>
+  <p id="status" role="status" hidden></p>
+
+  <section id="v-prayers" class="view">
+    <div id="empty" class="card center" hidden>
+      <p data-i="noPlace"></p>
+      <button class="btn" data-go="settings" data-i="chooseLoc"></button>
+    </div>
+    <div id="content">
+      <div class="hero">
+        <div class="mut" data-i="next"></div>
+        <div id="nname"></div>
+        <div id="ntime" dir="ltr"></div>
+        <div class="in"><span data-i="in"></span> <b id="cd" dir="ltr"></b></div>
+      </div>
+      <h2 class="sec" data-i="today"></h2>
+      <ul class="card" id="times"></ul>
+      <p class="mut small center" id="methodNote"></p>
+    </div>
+  </section>
+
+  <section id="v-verse" class="view" hidden>
+    <h2 class="sec" data-i="verseTitle"></h2>
+    <article class="card verse">
+      <p id="vAr" lang="ar" dir="rtl"></p>
+      <p id="vTr"></p>
+      <p id="vRef" class="mut"></p>
+    </article>
+    <p id="vNote" class="mut small center" data-i="verseNote"></p>
+  </section>
+
+  <section id="v-qibla" class="view" hidden>
+    <h2 class="sec" data-i="qiblaTitle"></h2>
+    <div class="card center">
+      <p id="cmsg" role="status"></p>
+      <svg viewBox="-120 -128 240 250" role="img" id="compass" direction="ltr">
+        <circle r="104" fill="var(--bg)" stroke="var(--bd)" stroke-width="3"/>
+        <g id="dial">
+          <g stroke="var(--mut)" stroke-width="2">
+            <path d="M0-104v9M104 0h-9M0 104v-9M-104 0h9"/>
+          </g>
+          <text id="north" y="-78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--tx)"></text>
+          <g id="km">
+            <path d="M0-72 16-40H6V0H-6V-40H-16Z" fill="var(--ac)"/>
+            <rect x="-13" y="-103" width="26" height="26" rx="4" fill="#000" stroke="var(--gold)"/>
+            <rect x="-13" y="-95" width="26" height="4" fill="var(--gold)"/>
+          </g>
+        </g>
+        <path d="M0-109 10-126H-10Z" fill="var(--gold)"/>
+        <circle r="7" fill="var(--tx)"/>
+      </svg>
+      <button class="btn" id="compBtn" data-i="enableCompass" hidden></button>
+      <p class="mut" id="qinfo"></p>
+    </div>
+    <ol class="card tips"><li data-i="tip1"></li><li data-i="tip2"></li><li data-i="tip3"></li></ol>
+    <p class="mut small" data-i="magNote"></p>
+  </section>
+
+  <section id="v-settings" class="view" hidden>
+    <h2 class="sec" data-i="language"></h2>
+    <div class="card pad">
+      <div class="seg" id="langSeg">
+        <button data-lang="fr">Français</button><button data-lang="en">English</button><button data-lang="ar" lang="ar">العربية</button>
+      </div>
+    </div>
+    <h2 class="sec" data-i="display"></h2>
+    <div class="card pad">
+      <div class="seg" id="sizeSeg"><button data-size="1" data-i="normal"></button><button data-size="1.2" data-i="large"></button></div>
+    </div>
+    <h2 class="sec" data-i="location" id="locTitle"></h2>
+    <div class="card pad">
+      <button class="btn" id="relocate" data-i="useGps"></button>
+      <label for="city" data-i="orCity"></label>
+      <select id="city"></select>
+      <details>
+        <summary data-i="manual"></summary>
+        <label for="mlat" data-i="lat"></label><input id="mlat" inputmode="text" dir="ltr">
+        <label for="mlng" data-i="lng"></label><input id="mlng" inputmode="text" dir="ltr">
+        <button class="btn alt" id="mset" data-i="apply"></button>
+      </details>
+      <p class="mut small" data-i="tzNote"></p>
+    </div>
+    <h2 class="sec" data-i="calc"></h2>
+    <div class="card pad">
+      <label for="meth" data-i="method"></label>
+      <select id="meth"></select>
+      <label for="asr" data-i="asr"></label>
+      <select id="asr"><option value="1" data-i="asrStd"></option><option value="2" data-i="asrHan"></option></select>
+      <p class="mut small" data-i="calcHelp"></p>
+    </div>
+    <p class="center"><a href="privacy.html" data-i="privacy"></a></p>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-go="prayers"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i="tabPrayers"></span></button>
+  <button data-go="verse"><svg viewBox="0 0 24 24"><path d="M12 6C10 4.500 7 4 3 4.500v14c4-.5 7 0 9 1.5 2-1.500 5-2 9-1.500v-14c-4-.5-7 0-9 1.500zm0 0v14"/></svg><span data-i="tabVerse"></span></button>
+  <button data-go="qibla"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.500-2 5-5 2 2-5z"/></svg><span data-i="tabQibla"></span></button>
+  <button data-go="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span data-i="tabSettings"></span></button>
+</nav>
+
+<script src="i18n.js"></script>
+<script src="verses.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
